@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">
+ <defs>
+  <linearGradient id="bob" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#efe3ff"/><stop offset=".3" stop-color="#c3a9fb"/><stop offset=".66" stop-color="#9479d7"/><stop offset="1" stop-color="#635095"/></linearGradient>
+  <linearGradient id="fringe" x1=".38" y1="0" x2=".52" y2="1"><stop stop-color="#f5eaff"/><stop offset=".25" stop-color="#d9c1ff"/><stop offset=".66" stop-color="#ae8eeb"/><stop offset="1" stop-color="#f5bddd"/></linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc1b8"/><stop offset=".57" stop-color="#fff3e2"/><stop offset="1" stop-color="#ffdece"/></linearGradient>
+  <radialGradient id="rouge"><stop stop-color="#ff8490" stop-opacity=".78"/><stop offset="1" stop-color="#ff9294" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g stroke="#392852" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+  <!-- The outward flicks of the bob sit behind the cheeks. -->
+  <path fill="url(#bob)" d="M151 54C118 25 88 52 96 59Q110 48 128 57C60 62 37 110 42 165Q45 188 28 198Q33 203 45 201Q41 222 24 227Q40 242 60 234Q64 254 97 258L88 246Q122 256 156 249Q205 258 229 244L221 256Q251 253 256 233Q275 238 285 224Q269 220 266 199L280 198Q266 185 266 158C270 99 232 54 164 54Q168 38 187 37C178 24 155 36 151 54Z"/>
+  <path fill="#5b478e" stroke="none" d="M55 169Q46 215 36 226Q57 225 65 210Q63 229 82 244L85 233L149 245L224 233L225 245Q244 233 245 208Q255 222 270 225Q256 193 253 156Z"/>
+  <path fill="url(#skin)" d="M65 165Q65 108 158 103Q243 104 243 170C244 214 212 232 165 237Q154 239 143 237C92 230 63 207 65 165Z"/>
+  <path fill="#ffae9b" opacity=".46" stroke="none" d="M73 175L99 127Q106 144 133 150L128 139Q143 152 168 158L161 134Q172 151 199 151L190 132L235 168V111L76 91Z"/>
+  <g stroke="none">
+   <ellipse cx="91" cy="201" rx="28" ry="16" fill="url(#rouge)"/><ellipse cx="217" cy="201" rx="28" ry="16" fill="url(#rouge)"/>
+   <path fill="#e59b90" d="M151 197Q154 194 157 197L154 199Z"/>
+  </g>
+  <path d="M84 204l3-5m4 6 3-5m4 5 3-5m106 5 3-5m4 5 3-5m4 4 3-5" fill="none" stroke="#ed8c92" stroke-width="2.3"/>
+  <path d="M95 147q11-9 23-2m72 0q12-7 23 2" fill="none" stroke="#a06476" stroke-width="3"/>
+  <!-- Layered bangs and side locks. -->
+  <path fill="url(#fringe)" stroke-width="4" d="M52 132Q46 183 66 206L69 191Q72 219 98 231Q75 194 85 154L91 135Q111 125 115 104Q113 134 141 143L134 126Q147 143 166 147Q155 129 161 110Q174 136 198 139Q187 127 188 112Q197 134 220 139Q234 172 215 223Q238 211 241 187L245 203Q262 166 256 125C247 90 211 56 157 56C109 54 65 81 52 132Z"/>
+  <path fill="#cbb0fa" stroke="none" d="M59 126C80 85 110 64 157 63C213 65 239 96 250 129Q229 107 216 103L223 117Q204 103 195 87L197 99Q174 82 167 76L132 74Q101 84 85 109L87 101Z"/>
+  <path fill="none" stroke="#775697" stroke-width="2.4" d="M85 154q-9 4-15 4 20-17 21-42m129 23q8 6 14 8-10-15-11-26M115 104q1-12 7-20m39 26q-6-10-6-19m33 21q-3-9-3-17M63 157q-4 18 3 28m175-28q5 10 2 18"/>
+  <g stroke="none">
+   <path fill="#fff6ff" opacity=".9" d="M68 112Q87 78 132 74L116 79L121 82L101 90L103 84L89 100L88 94ZM129 78L145 74L144 79L129 82ZM181 75Q212 79 228 100L213 92L215 97L194 85L199 83Z"/>
+   <path fill="#ffe6ff" d="M69 165Q71 194 83 209Q75 190 76 163ZM230 156L232 193L237 170Z"/>
+   <ellipse cx="105" cy="97" rx="4" ry="3" fill="#fff"/><circle cx="207" cy="103" r="3" fill="#fff"/>
+  </g>
+  <!-- Candy star and double barrette. -->
+  <path fill="#ffc84f" stroke-width="3.4" d="M72 105L81 114L94 112L88 124L94 135L80 133L71 142L69 129L57 123L69 117Z"/>
+  <path fill="#fffacd" stroke="none" d="M74 112L79 119L87 117L77 124L66 123L73 120Z"/>
+  <path stroke-width="10" d="M229 109l15 17m-21-6 15 16"/>
+  <path stroke-width="5" stroke="#ff85ac" d="M229 109l15 17m-21-6 15 16"/>
+ </g>
+</svg>

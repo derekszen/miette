@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file>Avatar.qml</file>
+        <file>art/body.svg</file>
+        <file>art/ear.svg</file>
+        <file>art/eye.svg</file>
+        <file>art/happy.svg</file>
+        <file>art/head.svg</file>
+        <file>art/heart.svg</file>
+        <file>art/mouth.svg</file>
+        <file>art/smile.svg</file>
+        <file>art/tail.svg</file>
+        <file>i18n/ar.json</file>
+        <file alias="miette.svg">../share/miette.svg</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+    </qresource>
+</RCC>

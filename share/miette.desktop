@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Miette
+Name[da]=Miette
+Name[ar]=Miette
+Comment=Pet a little desktop catgirl
+Comment[da]=Kæl for en lille kattepige på skrivebordet
+Comment[ar]=دلّل فتاة القطة الصغيرة على سطح المكتب
+Exec=miette
+Icon=miette
+Terminal=false
+Categories=Utility;Amusement;
+Keywords=cat;avatar;pet;anime;
+StartupWMClass=miette
