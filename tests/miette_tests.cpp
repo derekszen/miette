@@ -14,6 +14,8 @@
 #include <QtTest>
 
 #include "backend.h"
+#include "companion.h"
+#include "media.h"
 #include "theme.h"
 #include "translator.h"
 #include "overlay.h"
@@ -395,6 +397,8 @@ private slots:
         Theme theme(dir.path());
         Backend backend;
         Overlay desktop;
+        Companion chat(dir.path(), dir.filePath("no-pi"));
+        Media media;
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -406,6 +410,8 @@ private slots:
         engine.rootContext()->setContextProperty("theme", &theme);
         engine.rootContext()->setContextProperty("backend", &backend);
         engine.rootContext()->setContextProperty("desktop", &desktop);
+        engine.rootContext()->setContextProperty("chat", &chat);
+        engine.rootContext()->setContextProperty("media", &media);
         engine.load(QUrl("qrc:/Main.qml"));
         QVERIFY(!engine.rootObjects().isEmpty());
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
@@ -444,6 +450,21 @@ private slots:
         QTest::keyClick(window, Qt::Key_Space);
         QVERIFY(backend.purring());
 
+        QTest::keyClick(window, Qt::Key_C);
+        QTRY_VERIFY(window->property("chatting").toBool());
+        QCOMPARE(window->size(), QSize(656, 480));
+        auto *composer = item(window->contentItem(), "composer");
+        QVERIFY(composer && composer->hasActiveFocus());
+        for (const auto key : {Qt::Key_Q, Qt::Key_Space, Qt::Key_M, Qt::Key_S, Qt::Key_C})
+            QTest::keyClick(window, key);
+        QCOMPARE(composer->property("text").toString(), "q msc");
+        QVERIFY(backend.muted());
+        QTest::keyClick(window, Qt::Key_Return);
+        QTRY_VERIFY(!chat.error().isEmpty());
+        QCOMPARE(chat.messages().size(), 1);
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTRY_VERIFY(!window->property("chatting").toBool());
+        QCOMPARE(window->size(), QSize(256, 288));
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
         QCoreApplication::removeTranslator(&translator);
     }

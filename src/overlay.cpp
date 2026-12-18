@@ -72,6 +72,22 @@ void Overlay::position() {
 void Overlay::switchSide() {
     left = !left;
     position();
+    emit sideChanged();
+}
+
+void Overlay::setChatVisible(bool visible) {
+    // The avatar keeps the same physical corner as the chat opens alongside it.
+    const QSize size = visible ? QSize(656, 480) : QSize(256, 288);
+    window->resize(size);
+    if (QGuiApplication::platformName().startsWith("wayland"))
+        Layer::get(window)->setDesiredSize(size);
+    position();
+    if (!visible) {
+        setMenuVisible(false);
+        return;
+    }
+    const QRect panel(left ? 266 : 0, 0, 390, size.height());
+    window->setMask(silhouette.translated(left ? 0 : 400, 192) + panel);
 }
 
 void Overlay::setMenuVisible(bool visible) {

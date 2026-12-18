@@ -2,6 +2,7 @@
     <qresource prefix="/">
         <file alias="Main.qml">Main.qml</file>
         <file>Avatar.qml</file>
+        <file>ChatPanel.qml</file>
         <file>art/body.svg</file>
         <file>art/ear.svg</file>
         <file>art/eye.svg</file>

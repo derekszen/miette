@@ -6,13 +6,17 @@ Item {
     width: 320
     height: 360
     signal menuRequested()
-    readonly property bool happy: backend.purring
+    signal chatRequested()
+    property string expression: ""
+    readonly property bool thinking: chat.busy
+    readonly property bool speaking: media.speaking
+    readonly property bool happy: backend.purring || expression === "happy"
     readonly property bool wink: backend.winking
-    readonly property bool hop: backend.hopping
+    readonly property bool hop: backend.hopping || expression === "excited"
     readonly property real gazeX: touch.containsMouse ? (touch.mouseX - 154) / 40 : 0
     readonly property real gazeY: touch.containsMouse ? (touch.mouseY - 180) / 55 : 0
     property real delight: happy ? 1 : 0
-    property real tilt: wink ? -6 : gazeX * .7
+    property real tilt: wink ? -6 : thinking ? -5 : expression === "curious" ? 7 : expression === "concerned" ? -7 : gazeX * .7
     Behavior on delight { NumberAnimation { duration: 210; easing.type: Easing.OutQuad } }
     Behavior on tilt { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
     property real breath
@@ -101,7 +105,7 @@ Item {
                         objectName: "eye" + index
                         width: 60; height: 54
                         x: shut ? 0 : cat.gazeX
-                        y: shut ? 0 : cat.gazeY
+                        y: shut ? 0 : cat.thinking ? -5 : cat.expression === "concerned" ? 5 : cat.gazeY
                         mirror: index === 1
                         source: shut ? "art/happy.svg" : "art/eye.svg"
                         transform: Scale {
@@ -121,7 +125,14 @@ Item {
             Art {
                 x: 134; y: 202
                 width: 40; height: 24
-                source: cat.hop || cat.wink ? "art/smile.svg" : "art/mouth.svg"
+                source: cat.hop || cat.wink || (cat.speaking && talk.open) ? "art/smile.svg" : "art/mouth.svg"
+                rotation: cat.expression === "concerned" ? 180 : 0
+                Timer {
+                    id: talk
+                    property bool open: false
+                    interval: 145; repeat: true; running: cat.speaking
+                    onTriggered: open = !open
+                }
                 scale: cat.happy ? 1.16 : 1
             }
         }
@@ -157,6 +168,7 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onPositionChanged: mouse => backend.stroke(Qt.point(mouse.x, mouse.y))
         onExited: backend.leaveHead()
+        onDoubleClicked: mouse => { if (mouse.button === Qt.LeftButton) cat.chatRequested() }
         onPressed: mouse => {
             if (mouse.button === Qt.LeftButton)
                 backend.tap(mouse.y)

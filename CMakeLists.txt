@@ -31,7 +31,10 @@ enable_testing()
 add_executable(miette_tests tests/miette_tests.cpp src/resources.qrc)
 target_link_libraries(miette_tests PRIVATE miette_core Qt6::Test)
 add_test(NAME miette_tests COMMAND miette_tests)
-set_tests_properties(miette_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+add_executable(companion_tests tests/companion_tests.cpp)
+target_link_libraries(companion_tests PRIVATE miette_core Qt6::Test)
+add_test(NAME companion_tests COMMAND companion_tests)
+set_tests_properties(miette_tests companion_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
 # `cmake --install build --prefix ~/.local` puts the app in the launcher
 # before it is packaged; a package installs the same files under /usr.

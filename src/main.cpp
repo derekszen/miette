@@ -7,11 +7,14 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QStandardPaths>
 #include <QThread>
 #include <QTimer>
 #include <QUrl>
 
 #include "backend.h"
+#include "companion.h"
+#include "media.h"
 #include "overlay.h"
 #include "purr.h"
 #include "theme.h"
@@ -21,7 +24,7 @@ int main(int argc, char *argv[]) {
     QQuickWindow::setDefaultAlphaBuffer(true);
     QGuiApplication app(argc, argv);
     app.setApplicationName("miette");
-    app.setApplicationVersion("0.1.0");
+    app.setApplicationVersion("0.2.0");
 
     // Matches the window to miette.desktop, so the compositor (Wayland app_id)
     // and the launcher pick up the installed icon. The compiled-in copy covers
@@ -39,6 +42,9 @@ int main(int argc, char *argv[]) {
     Theme theme;
     Backend backend;
     Overlay desktop;
+    Companion chat(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
+    Media media;
+    QObject::connect(&chat, &Companion::attachmentConsumed, &media, &Media::discard);
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
@@ -46,6 +52,8 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("backend", &backend);
     engine.rootContext()->setContextProperty("desktop", &desktop);
+    engine.rootContext()->setContextProperty("chat", &chat);
+    engine.rootContext()->setContextProperty("media", &media);
     engine.load(QUrl("qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty())
         return 1;

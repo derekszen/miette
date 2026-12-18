@@ -21,9 +21,23 @@ ApplicationWindow {
         show()
     }
     property bool menuOpen: false
-    onMenuOpenChanged: desktop.setMenuVisible(menuOpen)
+    property bool chatting: false
+    property bool unread: false
+    onMenuOpenChanged: if (!chatting) desktop.setMenuVisible(menuOpen)
     onActiveChanged: if (!active) menuOpen = false
 
+    function showChat(open: bool): void {
+        menuOpen = false
+        chatting = open
+        desktop.setChatVisible(open)
+        if (open) {
+            unread = false
+            panel.focusEditor()
+        } else {
+            media.cancel()
+            if (!chat.busy) media.discard()
+        }
+    }
     function pet(): void {
         menuOpen = false
         backend.tap(90)
@@ -33,18 +47,62 @@ ApplicationWindow {
         desktop.switchSide()
     }
 
-    Shortcut { sequence: "?"; onActivated: win.menuOpen = !win.menuOpen }
-    Shortcut { sequence: "Escape"; onActivated: win.menuOpen = false }
-    Shortcut { sequence: "Space"; onActivated: win.pet() }
-    Shortcut { sequence: "M"; onActivated: backend.toggleMute() }
-    Shortcut { sequence: "S"; onActivated: win.switchSide() }
-    Shortcut { sequence: "Q"; onActivated: Qt.quit() }
+    Shortcut { sequence: "?"; enabled: !win.chatting; onActivated: win.menuOpen = !win.menuOpen }
+    Shortcut { sequence: "Escape"; onActivated: { if (win.chatting) win.showChat(false); else win.menuOpen = false } }
+    Shortcut { sequence: "C"; enabled: !win.chatting; onActivated: win.showChat(true) }
+    Shortcut { sequence: "Ctrl+,"; enabled: win.chatting; onActivated: panel.toggleSettings() }
+    Shortcut { sequence: "Space"; enabled: !win.chatting; onActivated: win.pet() }
+    Shortcut { sequence: "M"; enabled: !win.chatting; onActivated: backend.toggleMute() }
+    Shortcut { sequence: "S"; enabled: !win.chatting; onActivated: win.switchSide() }
+    Shortcut { sequence: "Q"; enabled: !win.chatting; onActivated: Qt.quit() }
 
-    Avatar {
-        anchors.centerIn: parent
-        scale: Math.min(win.width / width, win.height / height)
-        visible: !win.menuOpen
-        onMenuRequested: win.menuOpen = true
+    ChatPanel {
+        id: panel
+        width: 390; height: 480
+        x: desktop.onLeft ? 266 : 0
+        visible: win.chatting
+        onDismiss: win.showChat(false)
+    }
+    Item {
+        width: win.chatting ? 256 : win.width
+        height: win.chatting ? 288 : win.height
+        x: win.chatting && !desktop.onLeft ? 400 : 0
+        y: win.height - height
+        Avatar {
+            id: avatar
+            anchors.centerIn: parent
+            scale: Math.min(parent.width / width, parent.height / height)
+            visible: !win.menuOpen
+            onChatRequested: win.showChat(!win.chatting)
+            onMenuRequested: {
+                if (win.chatting) win.showChat(false)
+                win.menuOpen = true
+            }
+        }
+        Label {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: !win.menuOpen && (chat.busy || win.unread)
+            text: chat.busy ? qsTr("Thinking…") : qsTr("New reply · C")
+            color: theme.accentForeground
+            padding: 5
+            background: Rectangle { color: theme.accent; radius: theme.radius }
+        }
+    }
+
+    Timer { id: resetMood; interval: 3100; onTriggered: avatar.expression = "" }
+    Connections {
+        target: chat
+        function onReplied(mood, text) {
+            avatar.expression = mood
+            resetMood.restart()
+            if (!win.chatting) win.unread = true
+            if (panel.readAloud && !backend.muted && win.chatting) media.speak(text)
+        }
+    }
+    Connections {
+        target: backend
+        function onMoodChanged() { if (backend.purring && !media.working) chat.petted() }
+        function onMutedChanged() { if (backend.muted) media.silence() }
     }
 
     Item {
@@ -82,7 +140,7 @@ ApplicationWindow {
                     id: choice
                     required property string key
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 39
+                    Layout.preferredHeight: 34
                     focusPolicy: Qt.NoFocus
                     padding: 8
                     background: Rectangle {
@@ -94,6 +152,7 @@ ApplicationWindow {
                         Label { text: choice.key; color: theme.accent; font.bold: true }
                     }
                 }
+                Choice { text: qsTr("Chat"); key: "C"; onClicked: win.showChat(true) }
                 Choice { text: qsTr("Pet her head"); key: "Space"; onClicked: win.pet() }
                 Choice { text: backend.muted ? qsTr("Unmute") : qsTr("Mute"); key: "M"; onClicked: backend.toggleMute() }
                 Choice { text: qsTr("Switch sides"); key: "S"; onClicked: win.switchSide() }
